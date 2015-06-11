@@ -30,20 +30,20 @@ Find the DMG here:`$ANDROID_HOME/extras/intel/Hardware_Accelerated_Execution_Man
  - - - 
 ## Repository Information
  - The application depends on three repositories  
-  - [moveit-server](https://github.com/multunus/moveit.git)
+  - [moveit-rails](https://github.com/multunus/moveit-rails)
   - [moveit-client](https://github.com/multunus/moveit-client)
   - [moveit-www](https://github.com/multunus/moveit-www)
 
 ### Steps to setup this repo on your machine:
  A. First, clone all the above repositories.
 
- B. In moveit-server repo, moveit-www repo is mounted as a subtree in public directory 
+ B. In moveit-rails repo, moveit-www repo is mounted as a subtree in public directory 
 ```
 $ cd moveit/
 $ git rm -r public/
 $ git remote add public git@github.com:multunus/moveit-www.git
 $ git commit -am "removing local public folder"
-$ git subtree add —-prefix=public public master
+$ git subtree add --prefix=public public master
 ```
 
  C. In moveit-client, moveit-www is mounted as git subtree in www directory.  
@@ -52,7 +52,7 @@ $ cd multunus_moveitclient/
 $ git rm -r www
 $ git remote add www git@github.com:multunus/moveit-www.git
 $ git commit -am "removing local www folder"
-$ git subtree add —-prefix=www www master
+$ git subtree add --prefix=www www master
 ```
 
 For further readings about git subtrees:  
@@ -73,28 +73,8 @@ The following section describes how to set this project up:
  - `cordova run android` to run application in debug mode
  - Run adb as root. This helps with certain devices. A full list of adb commands can be found [here](http://developer.android.com/tools/help/adb.html#commandsummary)
 
-#### How to create production APK
+#### CI setup:
 
-From moveitclient folder run these commands:
-```
-$ cordova build --release android
+For rails server: [wercker](https://app.wercker.com/#applications/556c9c2d5245262c7e047fca)
+For Android client: [Circle CI](https://circleci.com/gh/multunus/moveit-client)
 
-$ jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore <PATH TO moveit.jks FILE> ./platforms/android/ant-build/.MainActivity-release-unsigned.apk MOVEIT_KEYS
-
-$ zipalign  -v 4 platforms/android/ant-build/.MainActivity-release-unsigned.apk MoveItv**<VERSION NUMBER>**.apk 
-```
-
-[Link to moveit.jks keystore file](https://drive.google.com/open?id=0B2uHEKtggSy0LTFCazB0V1VvOFE&authuser=0): You need to login with your multunus google account to access this file. Login to play store and publish the APK with release notes.
-
-## Feature List
-
-TBD
-
-## Technical Debts
- - There are lot of HTML duplication eg: menu bar is duplicated across pages.  
-   - Use a single page app framework to add some structure and remove unnecessary duplication (preferrably: BackboneJs/Exoskeleton + Reactjs )
- - Extract out client side logic for nudge and bump to server. 
-
-## Nice to Haves
- - The above setup of cordova can be done using `yeoman generators`. 
- - Use handy tools like livereload, grunt etc to automate mundane tasks.
