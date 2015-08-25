@@ -37,11 +37,11 @@ Find the DMG here:`$ANDROID_HOME/extras/intel/Hardware_Accelerated_Execution_Man
 ### Steps to setup this repo on your machine:
  A. First, clone all the above repositories.
 
- B. In moveit-rails repo, moveit-www repo is mounted as a subtree in public directory 
+ B. In moveit-rails repo, moveit-shared-client repo is mounted as a subtree in public directory 
 ```
 $ cd moveit/
 $ git rm -r public/
-$ git remote add public git@github.com:multunus/moveit-www.git
+$ git remote add public git@github.com:multunus/moveit-shared-client.git
 $ git commit -am "removing local public folder"
 $ git subtree add --prefix=public public master
 ```
@@ -50,7 +50,7 @@ $ git subtree add --prefix=public public master
 ```
 $ cd multunus_moveitclient/
 $ git rm -r www
-$ git remote add www git@github.com:multunus/moveit-www.git
+$ git remote add www git@github.com:multunus/moveit-shared-client.git
 $ git commit -am "removing local www folder"
 $ git subtree add --prefix=www www master
 ```
