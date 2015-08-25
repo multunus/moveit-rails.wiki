@@ -15,7 +15,7 @@ Depending on which shell you are using, add to .zshrc or .bashrc_profile
 **Update SDK**   
 ```
 android update sdk --no-ui --filter platform
-android update sdk --no-ui --filter system-images
+android update sdk --no-ui --filter system-image
 sudo android update sdk --no-ui --filter tool,platform-tool
 ```
 
@@ -32,7 +32,7 @@ Find the DMG here:`$ANDROID_HOME/extras/intel/Hardware_Accelerated_Execution_Man
  - The application depends on three repositories  
   - [moveit-rails](https://github.com/multunus/moveit-rails)
   - [moveit-client](https://github.com/multunus/moveit-client)
-  - [moveit-www](https://github.com/multunus/moveit-www)
+  - [moveit-www](https://github.com/multunus/moveit-shared-client)
 
 ### Steps to setup this repo on your machine:
  A. First, clone all the above repositories.
@@ -77,4 +77,3 @@ The following section describes how to set this project up:
 
 For rails server: [wercker](https://app.wercker.com/#applications/556c9c2d5245262c7e047fca)
 For Android client: [Circle CI](https://circleci.com/gh/multunus/moveit-client)
-
