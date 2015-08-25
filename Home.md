@@ -32,7 +32,7 @@ Find the DMG here:`$ANDROID_HOME/extras/intel/Hardware_Accelerated_Execution_Man
  - The application depends on three repositories  
   - [moveit-rails](https://github.com/multunus/moveit-rails)
   - [moveit-client](https://github.com/multunus/moveit-client)
-  - [moveit-www](https://github.com/multunus/moveit-shared-client)
+  - [moveit-shared-client](https://github.com/multunus/moveit-shared-client)
 
 ### Steps to setup this repo on your machine:
  A. First, clone all the above repositories.
