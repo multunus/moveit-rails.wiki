@@ -39,16 +39,16 @@ Find the DMG here:`$ANDROID_HOME/extras/intel/Hardware_Accelerated_Execution_Man
 
  B. In moveit-rails repo, moveit-shared-client repo is mounted as a subtree in public directory 
 ```
-$ cd moveit/
+$ cd moveit-rails/
 $ git rm -r public/
 $ git remote add public git@github.com:multunus/moveit-shared-client.git
 $ git commit -am "removing local public folder"
 $ git subtree add --prefix=public public master
 ```
 
- C. In moveit-client, moveit-www is mounted as git subtree in www directory.  
+ C. In moveit-client, moveit-shared-client is mounted as git subtree in www directory.  
 ```
-$ cd multunus_moveitclient/
+$ cd moveit-client/
 $ git rm -r www
 $ git remote add www git@github.com:multunus/moveit-shared-client.git
 $ git commit -am "removing local www folder"
